@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Check Email - AuthNext{% endblock %}
+
+{% block content %}
+<style>
+    .verify-wrapper {
+        min-height: calc(100vh - 70px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background: #0f172a;
+    }
+
+    .verify-card {
+        width: 100%;
+        max-width: 500px;
+        background: #1e293b;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 3rem 2rem;
+        text-align: center;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        position: relative;
+    }
+
+    /* Mail Icon Animation */
+    .icon-container {
+        width: 100px;
+        height: 100px;
+        background: rgba(99, 102, 241, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 2rem auto;
+        color: #6366f1;
+        position: relative;
+    }
+
+    .icon-container::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px solid #6366f1;
+        opacity: 0.5;
+        animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+        75%, 100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    h2 { color: #f8fafc; margin-bottom: 1rem; font-weight: 700; }
+    p { color: #94a3b8; line-height: 1.6; margin-bottom: 2rem; }
+
+    .email-tag { color: #fff; font-weight: 600; background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 4px; }
+
+    .btn-home {
+        display: inline-block;
+        padding: 12px 30px;
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.2);
+        color: #94a3b8;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    .btn-home:hover { border-color: #fff; color: #fff; }
+
+</style>
+
+<div class="verify-wrapper">
+    <div class="verify-card">
+        <div class="icon-container">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+        </div>
+
+        <h2>Check your inbox</h2>
+        <p>
+            We have sent a verification link to <br>
+            <span class="email-tag">{{ email|default:"your email address" }}</span>
+        </p>
+        <p style="font-size: 0.9rem;">
+            Click on the link in the email to activate your account and create your profile automatically.
+        </p>
+
+        <a href="/" class="btn-home">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

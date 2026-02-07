@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Under Maintenance - AuthNext{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #6366f1;
+        --bg-dark: #0f172a;
+        --card-bg: #1e293b;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+    }
+
+    .maintenance-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-dark);
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .maintenance-card {
+        width: 100%;
+        max-width: 550px;
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 3rem 2rem;
+        text-align: center;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        position: relative;
+        z-index: 10;
+    }
+
+    /* Gear Animation Container */
+    .gears-container {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 2rem auto;
+    }
+
+    .gear {
+        fill: none;
+        stroke: var(--primary);
+        stroke-width: 2;
+        position: absolute;
+    }
+
+    .gear-big {
+        width: 80px;
+        height: 80px;
+        top: 0;
+        left: 0;
+        animation: spin 8s linear infinite;
+        opacity: 0.8;
+    }
+
+    .gear-small {
+        width: 50px;
+        height: 50px;
+        bottom: 10px;
+        right: 10px;
+        stroke: #818cf8; /* Lighter shade */
+        animation: spin 4s linear infinite reverse;
+    }
+
+    @keyframes spin {
+        100% { transform: rotate(360deg); }
+    }
+
+    /* Text Styles */
+    h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 1rem;
+    }
+
+    p {
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+    }
+
+    .status-badge {
+        display: inline-block;
+        background: rgba(245, 158, 11, 0.15); /* Amber background */
+        color: #fbbf24; /* Amber text */
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .btn-outline {
+        display: inline-block;
+        padding: 12px 24px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: var(--text-muted);
+        border-radius: 12px;
+        text-decoration: none;
+        transition: all 0.2s;
+        font-weight: 500;
+    }
+
+    .btn-outline:hover {
+        border-color: var(--primary);
+        color: var(--text-main);
+        background: rgba(99, 102, 241, 0.1);
+    }
+
+    /* Background Decoration */
+    .bg-circle {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: var(--primary);
+        filter: blur(120px);
+        opacity: 0.07;
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+    }
+</style>
+
+<div class="maintenance-wrapper">
+    <div class="bg-circle"></div>
+
+    <div class="maintenance-card">
+        
+        <div class="gears-container">
+            <svg class="gear gear-big" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z" stroke-dasharray="2 4"/>
+            </svg>
+            
+            <svg class="gear gear-small" viewBox="0 0 24 24">
+                <path d="M12 1L9 4l-1-1 1-3zm10 11l-3 1 1 1 3-1zM2 12l3-1-1-1-3 1zM12 23l3-3 1 1-1 3z"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="3" stroke-dasharray="2 2"/>
+            </svg>
+        </div>
+
+        <div class="status-badge">● System Maintenance</div>
+
+        <h1>We'll be back soon!</h1>
+        
+        <p>
+            Sorry for the inconvenience. We're performing some scheduled maintenance on our servers to improve your experience.<br>
+            We expect to be back online shortly.
+        </p>
+
+        <a href="mailto:support@authnext.com" class="btn-outline">
+            Contact Support
+        </a>
+    </div>
+</div>
+{% endblock %}

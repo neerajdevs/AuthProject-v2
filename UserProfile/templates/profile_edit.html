@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - AuthNext{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #6366f1;
+        --secondary: #818cf8;
+        --bg-dark: #0f172a;
+        --card-bg: #1e293b;
+        --input-bg: #0f172a;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.1);
+    }
+
+    .edit-wrapper {
+        min-height: calc(100vh - 70px);
+        padding: 3rem 1.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        background-color: var(--bg-dark);
+    }
+
+    .edit-card {
+        width: 100%;
+        max-width: 700px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 2.5rem;
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .edit-header {
+        margin-bottom: 2.5rem;
+        text-align: center;
+    }
+
+    .edit-header h2 {
+        font-size: 1.75rem;
+        color: var(--text-main);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .edit-header p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    /* Avatar Upload Styling */
+    .avatar-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 3rem;
+    }
+
+    .avatar-upload-wrapper {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        cursor: pointer;
+        group: hover;
+    }
+
+    .avatar-preview {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 4px solid var(--bg-dark);
+        background: var(--input-bg);
+        overflow: hidden;
+        box-shadow: 0 0 0 2px var(--border);
+        transition: all 0.3s ease;
+    }
+
+    .avatar-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .avatar-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        background: var(--input-bg);
+    }
+
+    .upload-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        backdrop-filter: blur(2px);
+    }
+
+    .avatar-upload-wrapper:hover .upload-overlay {
+        opacity: 1;
+    }
+
+    .avatar-upload-wrapper:hover .avatar-preview {
+        box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .upload-icon {
+        color: white;
+        width: 32px;
+        height: 32px;
+    }
+
+    .upload-helper-text {
+        margin-top: 1rem;
+        font-size: 0.85rem;
+        color: var(--primary);
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+    
+    .upload-helper-text:hover { color: var(--secondary); }
+
+    /* Form Styling */
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .full-width {
+        grid-column: span 2;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-left: 4px;
+    }
+
+    .form-input {
+        background: var(--input-bg);
+        border: 1px solid var(--border);
+        color: var(--text-main);
+        padding: 0.9rem 1rem;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+        outline: none;
+    }
+
+    .form-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        background: rgba(15, 23, 42, 0.8);
+    }
+
+    .form-input::placeholder {
+        color: rgba(148, 163, 184, 0.5);
+    }
+
+    textarea.form-input {
+        min-height: 120px;
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+    /* Actions */
+    .form-actions {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+    }
+
+    .btn {
+        padding: 0.8rem 1.5rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-cancel {
+        background: transparent;
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+    }
+
+    .btn-cancel:hover {
+        border-color: var(--text-main);
+        color: var(--text-main);
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-save {
+        background: var(--primary);
+        color: white;
+        border: none;
+        box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-save:hover {
+        background: #4f46e5;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    @media (max-width: 640px) {
+        .form-grid { grid-template-columns: 1fr; }
+        .full-width { grid-column: span 1; }
+        .form-actions { flex-direction: column-reverse; }
+        .btn { width: 100%; }
+        .edit-card { padding: 1.5rem; }
+    }
+</style>
+
+<div class="edit-wrapper">
+    <div class="edit-card">
+        <div class="edit-header">
+            <h2>Edit Profile</h2>
+            <p>Update your personal details and public profile.</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="avatar-section">
+                <label for="id_profile_image" class="avatar-upload-wrapper">
+                    <div class="avatar-preview">
+                        {% if user.profile.profile_image %}
+                            <img src="{{ user.profile.profile_image.url }}" id="preview-img" alt="Profile">
+                        {% else %}
+                            <div class="avatar-placeholder" id="preview-placeholder">
+                                {{ user.username|first|upper }}
+                            </div>
+                        {% endif %}
+                        <img src="" id="js-preview-img" style="display:none; width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    
+                    <div class="upload-overlay">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                    </div>
+                </label>
+                <input type="file" name="profile_image" id="id_profile_image" style="display: none;" accept="image/*" onchange="previewImage(this)">
+                <label for="id_profile_image" class="upload-helper-text">Change Profile Photo</label>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username" class="form-input" value="{{ user.username }}" placeholder="username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="first_name" class="form-input" value="{{ user.first_name }}" placeholder="John">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="last_name" class="form-input" value="{{ user.last_name }}" placeholder="Doe">
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-input" value="{{ user.email }}" placeholder="john@example.com">
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="form-label">Bio</label>
+                    <textarea name="bio" class="form-input" placeholder="Tell us a bit about yourself...">{{ user.profile.bio }}</textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'Profile' %}" class="btn btn-cancel">Cancel</a>
+                <button type="submit" class="btn btn-save">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            
+            reader.onload = function(e) {
+                // Hide existing content
+                const existingImg = document.getElementById('preview-img');
+                const placeholder = document.getElementById('preview-placeholder');
+                const jsPreview = document.getElementById('js-preview-img');
+
+                if(existingImg) existingImg.style.display = 'none';
+                if(placeholder) placeholder.style.display = 'none';
+                
+                // Show new image
+                jsPreview.src = e.target.result;
+                jsPreview.style.display = 'block';
+            }
+            
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+{% endblock %}
